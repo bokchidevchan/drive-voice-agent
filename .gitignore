@@ -1,0 +1,38 @@
+# Android / Gradle
+.gradle/
+build/
+*/build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.hprof
+.idea/
+*.iml
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+keystore.properties
+secrets.properties
+google-services.json
+**/credentials*.json
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Eval output (may contain recorded voice)
+eval/results/
+eval/recordings/
+*.wav
+*.m4a
+
+# OS
+.DS_Store

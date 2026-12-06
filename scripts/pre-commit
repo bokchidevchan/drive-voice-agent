@@ -1,0 +1,12 @@
+#!/bin/sh
+# Block commits containing secrets or personal data patterns.
+STAGED=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$STAGED" ] && exit 0
+PATTERNS='(sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|gh[pousr]_[A-Za-z0-9]{30,}|xox[abpr]-[A-Za-z0-9-]+|-----BEGIN [A-Z ]*PRIVATE KEY-----|01[016789]-?[0-9]{3,4}-?[0-9]{4}|[0-9]{6}-[1-4][0-9]{6}|[A-Za-z0-9._%+-]+@(gmail|naver|daum|kakao|hanmail)\.com)'
+FOUND=$(git diff --cached -U0 -- $STAGED | grep '^+' | grep -nE "$PATTERNS")
+if [ -n "$FOUND" ]; then
+  echo "pre-commit: possible secret or personal data found. Commit blocked."
+  echo "$FOUND"
+  exit 1
+fi
+exit 0
